@@ -15,7 +15,7 @@ This repository is the standalone Expo SDK 54 app **Marble Universe: Volume II**
 - Android/iOS ID: `com.onyxmoon.marbleuniverse.volume2`.
 - WSL-native path: `/home/andrew/Projects/marble-universe-2nd-volume`.
 - Dev port: 8083 (`npm start` or `npm run tunnel`).
-- No EAS project is currently linked. Initialize a brand-new project before EAS Update/build operations.
+- Dedicated EAS project: `@jatgp/marble-universe-volume-2`, project ID `3b5ae023-79ff-432b-9810-1bf7d2492f96`. It is intentionally separate from Project Chalice and Project Marbles.
 - Install only when essential using `npm install --legacy-peer-deps`, then run `npx expo install --check`.
 
 ## Development

@@ -25,4 +25,4 @@ npx expo install --check
 ```
 
 ## Builds
-`eas.json` retains development APK, internal preview APK, and production app-bundle profiles. This repository has no EAS `projectId`, update URL, owner, remote, or production service credentials. Initialize a brand-new EAS project before building or publishing. Android/iOS identifier: `com.onyxmoon.marbleuniverse.volume2`.
+`eas.json` provides development APK, internal preview APK, and production app-bundle profiles. The app has a dedicated EAS project, `@jatgp/marble-universe-volume-2` (`3b5ae023-79ff-432b-9810-1bf7d2492f96`), separate from other Onyx Moon apps. Production service credentials and real AdMob IDs are not configured yet. Android/iOS identifier: `com.onyxmoon.marbleuniverse.volume2`.

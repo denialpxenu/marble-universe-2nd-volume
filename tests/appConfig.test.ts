@@ -30,7 +30,7 @@ describe('effective dynamic Expo config', () => {
     expect(ads.userTrackingUsageDescription).not.toMatch(/token|reward|earn/i);
   });
 
-  it('uses supplied production IDs, preserves standalone identity, and has no update/EAS binding', () => {
+  it('uses supplied production IDs, preserves standalone identity, and retains its own EAS binding', () => {
     const androidId = 'ca-app-pub-1234567890123456~1234567890';
     const iosAppId = 'ca-app-pub-1234567890123456~[PHONE]';
     const config = effectiveConfig('production', androidId, iosAppId);
@@ -41,8 +41,10 @@ describe('effective dynamic Expo config', () => {
       android: { package: 'com.onyxmoon.marbleuniverse.volume2' },
       ios: { bundleIdentifier: 'com.onyxmoon.marbleuniverse.volume2' },
     });
-    expect(config.extra?.eas?.projectId).toBeUndefined();
-    expect(config.updates?.url).toBeUndefined();
+    expect(config.owner).toBe('jatgp');
+    expect(config.extra?.eas?.projectId).toMatch(/^[0-9a-f-]{36}$/);
+    expect(config.extra?.eas?.projectId).not.toBe('232806ee-2b2d-45c1-b1e4-db1a8bd0e708');
+    expect(config.updates?.url).toBe(`https://u.expo.dev/${config.extra.eas.projectId}`);
   });
 
   it('fails safely to sample IDs when production IDs are missing', () => {
